@@ -1,68 +1,50 @@
 {
   "name": "@janhq/core",
   "version": "0.1.10",
-  "description": "Jan app core lib",
+  "description": "Core library for the Jan AI application framework",
   "keywords": [
     "jan",
     "core"
   ],
   "homepage": "https://jan.ai",
-  "license": "AGPL-3.0",
-  "main": "dist/core.umd.js",
-  "module": "dist/core.es5.js",
+  "license": "Apache-2.0",
+  "main": "dist/index.js",
   "typings": "dist/types/index.d.ts",
   "files": [
     "dist",
     "types"
   ],
   "author": "Jan <service@jan.ai>",
-  "exports": {
-    ".": "./dist/core.umd.js",
-    "./sdk": "./dist/core.umd.js",
-    "./node": "./dist/node/index.cjs.js"
-  },
-  "typesVersions": {
-    "*": {
-      ".": [
-        "./dist/core.es5.js.map",
-        "./dist/types/index.d.ts"
-      ],
-      "sdk": [
-        "./dist/core.es5.js.map",
-        "./dist/types/index.d.ts"
-      ],
-      "node": [
-        "./dist/node/index.cjs.js.map",
-        "./dist/types/node/index.d.ts"
-      ]
-    }
-  },
   "scripts": {
-    "lint": "tslint  --project tsconfig.json -t codeFrame 'src/**/*.ts' 'test/**/*.ts'",
-    "test": "jest",
+    "lint": "tslint --project tsconfig.json -t codeFrame 'src/**/*.ts' 'test/**/*.ts'",
+    "test": "vitest run",
+    "test:watch": "vitest",
+    "test:ui": "vitest --ui",
+    "test:coverage": "vitest run --coverage",
     "prebuild": "rimraf dist",
-    "build": "tsc --module commonjs && rollup -c rollup.config.ts",
-    "start": "rollup -c rollup.config.ts -w"
+    "build": "tsc -p . && rolldown -c rolldown.config.mjs"
   },
   "devDependencies": {
-    "@types/jest": "^29.5.12",
-    "@types/node": "^20.11.4",
+    "@types/node": "^22.10.0",
+    "@types/react": "19.1.2",
+    "@vitest/coverage-v8": "^3.2.7",
+    "@vitest/ui": "^3.2.7",
     "eslint": "8.57.0",
-    "eslint-plugin-jest": "^27.9.0",
-    "jest": "^29.7.0",
-    "rimraf": "^3.0.2",
-    "rollup": "^2.38.5",
-    "rollup-plugin-commonjs": "^9.1.8",
-    "rollup-plugin-json": "^3.1.0",
-    "rollup-plugin-node-resolve": "^5.2.0",
-    "rollup-plugin-sourcemaps": "^0.6.3",
-    "rollup-plugin-typescript2": "^0.36.0",
-    "ts-jest": "^29.1.2",
+    "happy-dom": "^21.0.4",
+    "react": "19.0.0",
+    "rimraf": "^6.0.1",
+    "rolldown": "1.0.0-beta.1",
     "tslib": "^2.6.2",
-    "typescript": "^5.3.3"
+    "typescript": "^5.8.3",
+    "vitest": "^3.2.7"
   },
   "dependencies": {
+    "@janhq/extension-api": "workspace:*",
     "rxjs": "^7.8.1",
-    "ulid": "^2.3.0"
-  }
+    "ulidx": "^2.3.0"
+  },
+  "peerDependencies": {
+    "react": "19.0.0"
+  },
+  "packageManager": "yarn@4.5.3"
 }

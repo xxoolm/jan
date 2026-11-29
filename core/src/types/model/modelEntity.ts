@@ -4,26 +4,12 @@
  */
 export type ModelInfo = {
   id: string
-  settings: ModelSettingParams
-  parameters: ModelRuntimeParams
-  engine?: InferenceEngine
-  proxy_model?: InferenceEngine
+  settings?: ModelSettingParams
+  parameters?: ModelRuntimeParams
+  engine?: string
 }
 
-/**
- * Represents the inference engine.
- * @stored
- */
-
-export enum InferenceEngine {
-  nitro = 'nitro',
-  openai = 'openai',
-  triton_trtllm = 'triton_trtllm',
-  nitro_tensorrt_llm = 'nitro-tensorrt-llm',
-
-  tool_retrieval_enabled = 'tool_retrieval_enabled',
-}
-
+// Represents an artifact of a model, including its filename and URL
 export type ModelArtifact = {
   filename: string
   url: string
@@ -43,7 +29,7 @@ export type Model = {
   /**
    * The version of the model.
    */
-  version: number
+  version: string
 
   /**
    * The format of the model.
@@ -59,6 +45,11 @@ export type Model = {
    * The model identifier, which can be referenced in the API endpoints.
    */
   id: string
+
+  /**
+   * The model identifier, modern version of id.
+   */
+  model?: string
 
   /**
    * Human-readable name that is used for UI.
@@ -92,16 +83,18 @@ export type Model = {
   /**
    * The model engine.
    */
-  engine: InferenceEngine
-
-  proxy_model?: InferenceEngine
+  engine: string
 }
 
+// Represents metadata associated with a model
 export type ModelMetadata = {
   author: string
   tags: string[]
   size: number
   cover?: string
+  // These settings to preserve model settings across threads
+  default_ctx_len?: number
+  default_max_tokens?: number
 }
 
 /**
@@ -114,14 +107,28 @@ export type ModelSettingParams = {
   n_parallel?: number
   cpu_threads?: number
   prompt_template?: string
+  pre_prompt?: string
   system_prompt?: string
   ai_prompt?: string
   user_prompt?: string
+  // path param
+  model_path?: string
+  // legacy path param
   llama_model_path?: string
+  // clip model path
   mmproj?: string
   cont_batching?: boolean
   vision_model?: boolean
   text_model?: boolean
+  engine?: boolean
+  top_p?: number
+  top_k?: number
+  min_p?: number
+  temperature?: number
+  repeat_penalty?: number
+  repeat_last_n?: number
+  presence_penalty?: number
+  frequency_penalty?: number
 }
 
 /**
@@ -129,6 +136,7 @@ export type ModelSettingParams = {
  */
 export type ModelRuntimeParams = {
   temperature?: number
+  max_temperature?: number
   token_limit?: number
   top_k?: number
   top_p?: number
@@ -140,6 +148,12 @@ export type ModelRuntimeParams = {
   engine?: string
 }
 
+// Represents a model that failed to initialize, including the error
 export type ModelInitFailed = Model & {
   error: Error
 }
+
+/**
+ * ModelParams types
+ */
+export type ModelParams = ModelRuntimeParams | ModelSettingParams
