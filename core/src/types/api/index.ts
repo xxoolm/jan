@@ -1,3 +1,5 @@
+import { ChatCompletionMessage } from '../inference'
+
 /**
  * Native Route APIs
  * @description Enum of all the routes exposed by the app
@@ -7,8 +9,15 @@ export enum NativeRoute {
   openAppDirectory = 'openAppDirectory',
   openFileExplore = 'openFileExplorer',
   selectDirectory = 'selectDirectory',
-  selectModelFiles = 'selectModelFiles',
+  selectFiles = 'selectFiles',
   relaunch = 'relaunch',
+  setNativeThemeLight = 'setNativeThemeLight',
+  setNativeThemeDark = 'setNativeThemeDark',
+
+  setMinimizeApp = 'setMinimizeApp',
+  setCloseApp = 'setCloseApp',
+  setMaximizeApp = 'setMaximizeApp',
+  showOpenMenu = 'showOpenMenu',
 
   hideQuickAskWindow = 'hideQuickAskWindow',
   sendQuickAskInput = 'sendQuickAskInput',
@@ -17,6 +26,15 @@ export enum NativeRoute {
   showMainWindow = 'showMainWindow',
 
   quickAskSizeUpdated = 'quickAskSizeUpdated',
+  ackDeepLink = 'ackDeepLink',
+  factoryReset = 'factoryReset',
+
+  startServer = 'startServer',
+  stopServer = 'stopServer',
+
+  appUpdateDownload = 'appUpdateDownload',
+
+  appToken = 'appToken',
 }
 
 /**
@@ -27,47 +45,45 @@ export enum AppRoute {
   getAppConfigurations = 'getAppConfigurations',
   updateAppConfiguration = 'updateAppConfiguration',
   joinPath = 'joinPath',
+  dirName = 'dirName',
   isSubdirectory = 'isSubdirectory',
   baseName = 'baseName',
-  startServer = 'startServer',
-  stopServer = 'stopServer',
   log = 'log',
-  logServer = 'logServer',
-  systemInformation = 'systemInformation',
   showToast = 'showToast',
+  settingsGet = 'settingsGet',
+  settingsSet = 'settingsSet',
+  settingsRemove = 'settingsRemove',
 }
 
 export enum AppEvent {
+  onAppUpdateNotAvailable = 'onAppUpdateNotAvailable',
+  onAppUpdateAvailable = 'onAppUpdateAvailable',
   onAppUpdateDownloadUpdate = 'onAppUpdateDownloadUpdate',
   onAppUpdateDownloadError = 'onAppUpdateDownloadError',
   onAppUpdateDownloadSuccess = 'onAppUpdateDownloadSuccess',
+  onModelImported = 'onModelImported',
 
   onUserSubmitQuickAsk = 'onUserSubmitQuickAsk',
   onSelectedText = 'onSelectedText',
-}
 
-export enum DownloadRoute {
-  abortDownload = 'abortDownload',
-  downloadFile = 'downloadFile',
-  pauseDownload = 'pauseDownload',
-  resumeDownload = 'resumeDownload',
-  getDownloadProgress = 'getDownloadProgress',
+  onDeepLink = 'onDeepLink',
+  onMainViewStateChange = 'onMainViewStateChange',
+
+  onBackendVerificationFailed = 'onBackendVerificationFailed',
+  onBackendRollback = 'onBackendRollback',
+  onBackendUpdateQueued = 'onBackendUpdateQueued',
 }
 
 export enum DownloadEvent {
   onFileDownloadUpdate = 'onFileDownloadUpdate',
   onFileDownloadError = 'onFileDownloadError',
   onFileDownloadSuccess = 'onFileDownloadSuccess',
-  onFileUnzipSuccess = 'onFileUnzipSuccess',
+  onFileDownloadStopped = 'onFileDownloadStopped',
+  onFileDownloadStarted = 'onFileDownloadStarted',
+  onModelValidationStarted = 'onModelValidationStarted',
+  onModelValidationFailed = 'onModelValidationFailed',
+  onFileDownloadAndVerificationSuccess = 'onFileDownloadAndVerificationSuccess',
 }
-
-export enum LocalImportModelEvent {
-  onLocalImportModelUpdate = 'onLocalImportModelUpdate',
-  onLocalImportModelFailed = 'onLocalImportModelFailed',
-  onLocalImportModelSuccess = 'onLocalImportModelSuccess',
-  onLocalImportModelFinished = 'onLocalImportModelFinished',
-}
-
 export enum ExtensionRoute {
   baseExtensions = 'baseExtensions',
   getActiveExtensions = 'getActiveExtensions',
@@ -78,23 +94,26 @@ export enum ExtensionRoute {
 }
 export enum FileSystemRoute {
   appendFileSync = 'appendFileSync',
-  copyFileSync = 'copyFileSync',
   unlinkSync = 'unlinkSync',
   existsSync = 'existsSync',
   readdirSync = 'readdirSync',
   rm = 'rm',
+  mv = 'mv',
   mkdir = 'mkdir',
   readFileSync = 'readFileSync',
   writeFileSync = 'writeFileSync',
+  readYaml = 'readYaml',
+  writeYaml = 'writeYaml',
+  decompress = 'decompress',
 }
 export enum FileManagerRoute {
-  syncFile = 'syncFile',
   copyFile = 'copyFile',
   getJanDataFolderPath = 'getJanDataFolderPath',
   getResourcePath = 'getResourcePath',
   getUserHomePath = 'getUserHomePath',
   fileStat = 'fileStat',
   writeBlob = 'writeBlob',
+  getGgufFiles = 'getGgufFiles',
 }
 
 export type ApiFunction = (...args: any[]) => any
@@ -109,10 +128,6 @@ export type AppRouteFunctions = {
 
 export type AppEventFunctions = {
   [K in AppEvent]: ApiFunction
-}
-
-export type DownloadRouteFunctions = {
-  [K in DownloadRoute]: ApiFunction
 }
 
 export type DownloadEventFunctions = {
@@ -134,7 +149,6 @@ export type FileManagerRouteFunctions = {
 export type APIFunctions = NativeRouteFunctions &
   AppRouteFunctions &
   AppEventFunctions &
-  DownloadRouteFunctions &
   DownloadEventFunctions &
   ExtensionRouteFunctions &
   FileSystemRouteFunctions &
@@ -142,15 +156,17 @@ export type APIFunctions = NativeRouteFunctions &
 
 export const CoreRoutes = [
   ...Object.values(AppRoute),
-  ...Object.values(DownloadRoute),
   ...Object.values(ExtensionRoute),
   ...Object.values(FileSystemRoute),
   ...Object.values(FileManagerRoute),
+  'launchClaudeCodeWithConfig',
+  'writeEnvFileToConfig',
 ]
 
 export const APIRoutes = [...CoreRoutes, ...Object.values(NativeRoute)]
-export const APIEvents = [
-  ...Object.values(AppEvent),
-  ...Object.values(DownloadEvent),
-  ...Object.values(LocalImportModelEvent),
-]
+export const APIEvents = [...Object.values(AppEvent), ...Object.values(DownloadEvent)]
+export type PayloadType = {
+  messages: ChatCompletionMessage[]
+  model: string
+  stream: boolean
+}

@@ -1,3 +1,4 @@
+import { CodeInterpreterTool } from '../assistant'
 import { ChatCompletionMessage, ChatCompletionRole } from '../inference'
 import { ModelInfo } from '../model'
 import { Thread } from '../thread'
@@ -15,6 +16,10 @@ export type ThreadMessage = {
   thread_id: string
   /** The assistant id of this thread. **/
   assistant_id?: string
+  /**
+   * A list of files attached to the message, and the tools they were added to.
+   */
+  attachments?: Array<Attachment> | null
   /** The role of the author of this message. **/
   role: ChatCompletionRole
   /** The content of this message. **/
@@ -22,16 +27,17 @@ export type ThreadMessage = {
   /** The status of this message. **/
   status: MessageStatus
   /** The timestamp indicating when this message was created. Represented in Unix time. **/
-  created: number
+  created_at: number
   /** The timestamp indicating when this message was updated. Represented in Unix time. **/
-  updated: number
+  completed_at: number
   /** The additional metadata of this message. **/
   metadata?: Record<string, unknown>
-
+  /** Type of the message */
   type?: string
-
   /** The error code which explain what error type. Used in conjunction with MessageStatus.Error */
   error_code?: ErrorCode
+
+  tool_call_id?: string
 }
 
 /**
@@ -39,6 +45,9 @@ export type ThreadMessage = {
  * @data_transfer_object
  */
 export type MessageRequest = {
+  /**
+   * The id of the message request.
+   */
   id?: string
 
   /**
@@ -52,6 +61,11 @@ export type MessageRequest = {
    */
   assistantId?: string
 
+  /**
+   * A list of files attached to the message, and the tools they were added to.
+   */
+  attachments: Array<Attachment> | null
+
   /** Messages for constructing a chat completion request **/
   messages?: ChatCompletionMessage[]
 
@@ -62,7 +76,34 @@ export type MessageRequest = {
   // TODO: deprecate threadId field
   thread?: Thread
 
+  /**
+   * ChatCompletion tools
+   */
+  tools?: MessageTool[]
+
+  /** Engine name to process */
+  engine?: string
+
+  /** Message type */
   type?: string
+}
+
+/**
+ * ChatCompletion Tool parameters
+ */
+export type MessageTool = {
+  type: string
+  function: MessageFunction
+}
+
+/**
+ * ChatCompletion Tool's function parameters
+ */
+export type MessageFunction = {
+  name: string
+  description?: string
+  parameters?: Record<string, unknown>
+  strict?: boolean
 }
 
 /**
@@ -83,6 +124,12 @@ export enum MessageStatus {
 export enum ErrorCode {
   InvalidApiKey = 'invalid_api_key',
 
+  AuthenticationError = 'authentication_error',
+
+  InsufficientQuota = 'insufficient_quota',
+
+  InvalidRequestError = 'invalid_request_error',
+
   Unknown = 'unknown',
 }
 
@@ -91,8 +138,11 @@ export enum ErrorCode {
  */
 export enum ContentType {
   Text = 'text',
-  Image = 'image',
-  Pdf = 'pdf',
+  Reasoning = 'reasoning',
+  Image = 'image_url',
+  InputAudio = 'input_audio',
+  InputVideo = 'input_video',
+  ToolCall = 'tool_call',
 }
 
 /**
@@ -102,8 +152,35 @@ export enum ContentType {
 export type ContentValue = {
   value: string
   annotations: string[]
-  name?: string
-  size?: number
+}
+
+/**
+ * The `ImageContentValue` type defines the shape of a content value object of image type
+ * @data_transfer_object
+ */
+export type ImageContentValue = {
+  detail?: string
+  url?: string
+}
+
+/**
+ * The `InputAudioContentValue` type carries base64-encoded audio for OAI-compatible
+ * `input_audio` content parts (supported by llama.cpp mtmd-capable models).
+ */
+export type InputAudioContentValue = {
+  data: string
+  format: 'wav' | 'mp3'
+}
+
+/**
+ * The `InputVideoContentValue` type carries base64-encoded video for OAI-compatible
+ * `input_video` content parts (llama.cpp mtmd with a vision encoder + ffmpeg).
+ * The wire shape sent to llama-server is `{ data }`; `format` (the source MIME,
+ * e.g. `video/mp4`) is retained only to reconstruct the data URL for UI re-render.
+ */
+export type InputVideoContentValue = {
+  data: string
+  format?: string
 }
 
 /**
@@ -112,5 +189,55 @@ export type ContentValue = {
  */
 export type ThreadContent = {
   type: ContentType
-  text: ContentValue
+  // For text and reasoning content
+  text?: ContentValue
+  // For image content
+  image_url?: ImageContentValue
+  // For input_audio content
+  input_audio?: InputAudioContentValue
+  // For input_video content
+  input_video?: InputVideoContentValue
+  // For tool call content
+  tool_call_id?: string
+  tool_name?: string
+  input?: unknown
+  output?: unknown
+}
+
+export interface Attachment {
+  /**
+   * The ID of the file to attach to the message.
+   */
+  file_id?: string
+
+  /**
+   * The tools to add this file to.
+   */
+  tools?: Array<
+    CodeInterpreterTool | Attachment.AssistantToolsFileSearchTypeOnly
+  >
+}
+
+export namespace Attachment {
+  export interface AssistantToolsFileSearchTypeOnly {
+    /**
+     * The type of tool being defined: `file_search`
+     */
+    type: 'file_search'
+  }
+}
+
+/**
+ * On an incomplete message, details about why the message is incomplete.
+ */
+export interface IncompleteDetails {
+  /**
+   * The reason the message is incomplete.
+   */
+  reason:
+    | 'content_filter'
+    | 'max_tokens'
+    | 'run_cancelled'
+    | 'run_expired'
+    | 'run_failed'
 }

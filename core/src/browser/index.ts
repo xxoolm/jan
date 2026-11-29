@@ -17,6 +17,12 @@ export * from './events'
 export * from './fs'
 
 /**
+ * Export app settings module.
+ * @module
+ */
+export * from './settings'
+
+/**
  * Export Extension module.
  * @module
  */
@@ -29,7 +35,13 @@ export * from './extension'
 export * from './extensions'
 
 /**
- * Export all base tools.
+ * Export all base models.
  * @module
  */
-export * from './tools'
+export * from './models'
+
+/**
+ * Export shared logger.
+ * @module
+ */
+export * from './logger'

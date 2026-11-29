@@ -1,6 +1,12 @@
-# Jan - Bring AI to your Desktop
+# Jan - Open-source ChatGPT replacement
 
-![Jan banner](https://github.com/janhq/jan/assets/89722390/35daac7d-b895-487c-a6ac-6663daaad78e)
+<img width="2048" height="280" alt="github jan banner" src="https://github.com/user-attachments/assets/f3f87889-c133-433b-b250-236218150d3f" />
+
+<p align="center">
+  <strong>English</strong> ·
+  <a href="README.zh.md">中文</a> ·
+  <a href="README.ja.md">日本語</a>
+</p>
 
 <p align="center">
   <!-- ALL-CONTRIBUTORS-BADGE:START - Do not remove or modify this section -->
@@ -12,330 +18,165 @@
 </p>
 
 <p align="center">
-  <a href="https://jan.ai/guides">Getting Started</a> 
-  - <a href="https://jan.ai/docs">Docs</a> 
-  - <a href="https://github.com/janhq/jan/releases">Changelog</a> 
-  - <a href="https://github.com/janhq/jan/issues">Bug reports</a> 
-  - <a href="https://discord.gg/AsJ8krTT3N">Discord</a>
+  <a href="https://jan.ai/docs/desktop">Getting Started</a>
+  - <a href="https://discord.gg/Exe46xPMbK">Community</a>
+  - <a href="https://jan.ai/changelog">Changelog</a>
+  - <a href="https://github.com/janhq/jan/issues">Bug reports</a>
 </p>
 
-> ⚠️ **Jan is currently in Development**: Expect breaking changes and bugs!
+Jan is bringing the best of open-source AI in an easy-to-use product. Download and run LLMs with **full control** and **privacy**.
 
-Jan is an open-source ChatGPT alternative that runs 100% offline on your computer.
+## Installation
 
-**Jan runs on any hardware.** From PCs to multi-GPU clusters, Jan supports universal architectures:
+<p align="center">
+  <table>
+    <tr>
+      <!-- Microsoft Store Badge -->
+      <td align="center" valign="middle">
+        <a href="https://apps.microsoft.com/detail/xpdcnfn5cpzlqb">
+          <img height="60"
+            width="200"
+               alt="Get it from Microsoft Store"
+               src="https://get.microsoft.com/images/en-us%20dark.svg"/>
+        </a>
+      </td>
+      <!-- Spacer -->
+      <td width="20"></td>
+      <!-- Flathub Official Badge -->
+      <td align="center" valign="middle">
+        <a href="https://flathub.org/apps/ai.jan.Jan">
+          <img height="60"
+            width="200"
+               alt="Get it on Flathub"
+               src="https://flathub.org/assets/badges/flathub-badge-en.svg"/>
+        </a>
+      </td>
+    </tr>
+  </table>
+</p>
 
-- [x] Nvidia GPUs (fast)
-- [x] Apple M-series (fast)
-- [x] Apple Intel
-- [x] Linux Debian
-- [x] Windows x64
-
-## Download
+The easiest way to get started is by downloading one of the following versions for your respective operating system:
 
 <table>
-  <tr style="text-align:center">
-    <td style="text-align:center"><b>Version Type</b></td>
-    <td style="text-align:center"><b>Windows</b></td>
-    <td colspan="2" style="text-align:center"><b>MacOS</b></td>
-    <td colspan="2" style="text-align:center"><b>Linux</b></td>
+  <tr>
+    <td><b>Platform</b></td>
+    <td><b>Download</b></td>
   </tr>
-  <tr style="text-align:center">
-    <td style="text-align:center"><b>Stable (Recommended)</b></td>
-    <td style="text-align:center">
-      <a href='https://github.com/janhq/jan/releases/download/v0.4.9/jan-win-x64-0.4.9.exe'>
-        <img src='./docs/static/img/windows.png' style="height:14px; width: 14px" />
-        <b>jan.exe</b>
-      </a>
-    </td>
-    <td style="text-align:center">
-      <a href='https://github.com/janhq/jan/releases/download/v0.4.9/jan-mac-x64-0.4.9.dmg'>
-        <img src='./docs/static/img/mac.png' style="height:15px; width: 15px" />
-        <b>Intel</b>
-      </a>
-    </td>
-    <td style="text-align:center">
-      <a href='https://github.com/janhq/jan/releases/download/v0.4.9/jan-mac-arm64-0.4.9.dmg'>
-        <img src='./docs/static/img/mac.png' style="height:15px; width: 15px" />
-        <b>M1/M2</b>
-      </a>
-    </td>
-    <td style="text-align:center">
-      <a href='https://github.com/janhq/jan/releases/download/v0.4.9/jan-linux-amd64-0.4.9.deb'>
-        <img src='./docs/static/img/linux.png' style="height:14px; width: 14px" />
-        <b>jan.deb</b>
-      </a>
-    </td>
-    <td style="text-align:center">
-      <a href='https://github.com/janhq/jan/releases/download/v0.4.9/jan-linux-x86_64-0.4.9.AppImage'>
-        <img src='./docs/static/img/linux.png' style="height:14px; width: 14px" />
-        <b>jan.AppImage</b>
-      </a>
-    </td>
+  <tr>
+    <td><b>Windows</b></td>
+    <td><a href='https://app.jan.ai/download/latest/win-x64'>jan.exe</a></td>
   </tr>
-  <tr style="text-align:center">
-    <td style="text-align:center"><b>Experimental (Nightly Build)</b></td>
-    <td style="text-align:center">
-      <a href='https://delta.jan.ai/latest/jan-win-x64-0.4.9-345.exe'>
-        <img src='./docs/static/img/windows.png' style="height:14px; width: 14px" />
-        <b>jan.exe</b>
-      </a>
-    </td>
-    <td style="text-align:center">
-      <a href='https://delta.jan.ai/latest/jan-mac-x64-0.4.9-345.dmg'>
-        <img src='./docs/static/img/mac.png' style="height:15px; width: 15px" />
-        <b>Intel</b>
-      </a>
-    </td>
-    <td style="text-align:center">
-      <a href='https://delta.jan.ai/latest/jan-mac-arm64-0.4.9-345.dmg'>
-        <img src='./docs/static/img/mac.png' style="height:15px; width: 15px" />
-        <b>M1/M2</b>
-      </a>
-    </td>
-    <td style="text-align:center">
-      <a href='https://delta.jan.ai/latest/jan-linux-amd64-0.4.9-345.deb'>
-        <img src='./docs/static/img/linux.png' style="height:14px; width: 14px" />
-        <b>jan.deb</b>
-      </a>
-    </td>
-    <td style="text-align:center">
-      <a href='https://delta.jan.ai/latest/jan-linux-x86_64-0.4.9-345.AppImage'>
-        <img src='./docs/static/img/linux.png' style="height:14px; width: 14px" />
-        <b>jan.AppImage</b>
-      </a>
-    </td>
+  <tr>
+    <td><b>macOS</b></td>
+    <td><a href='https://app.jan.ai/download/latest/mac-universal'>jan.dmg</a></td>
+  </tr>
+  <tr>
+    <td><b>Linux (deb)</b></td>
+    <td><a href='https://app.jan.ai/download/latest/linux-amd64-deb'>jan.deb</a></td>
+  </tr>
+  <tr>
+    <td><b>Linux (AppImage)</b></td>
+    <td><a href='https://app.jan.ai/download/latest/linux-amd64-appimage'>jan.AppImage</a></td>
+  </tr>
+  <tr>
+    <td><b>Linux (Arm64)</b></td>
+    <td><a href='https://github.com/janhq/jan/issues/4543#issuecomment-4142429792'>How-to</a></td>
   </tr>
 </table>
 
-Download the latest version of Jan at https://jan.ai/ or visit the **[GitHub Releases](https://github.com/janhq/jan/releases)** to download any previous release.
 
-## Demo
+Download from [jan.ai](https://jan.ai/) or [GitHub Releases](https://github.com/janhq/jan/releases).
 
-![Demo](/demo.gif)
+## Features
 
-_Realtime Video: Jan v0.4.3-nightly on a Mac M1, 16GB Sonoma 14_
+- **Local AI Models**: Download and run LLMs (Llama, Gemma, Qwen, GPT-oss etc.) from HuggingFace
+- **Cloud Integration**: Connect to GPT models via OpenAI, Claude models via Anthropic, Mistral, Groq, MiniMax, and others
+- **Custom Assistants**: Create specialized AI assistants for your tasks
+- **OpenAI-Compatible API**: Local server at `localhost:1337` for other applications
+- **Model Context Protocol**: MCP integration for agentic capabilities
+- **Privacy First**: Everything runs locally when you want it to
 
-## Quicklinks
+## Build from Source
 
-#### Jan
+For those who enjoy the scenic route:
 
-- [Jan website](https://jan.ai/)
-- [Jan GitHub](https://github.com/janhq/jan)
-- [User Guides](https://jan.ai/guides/)
-- [Developer docs](https://jan.ai/developer/)
-- [API reference](https://jan.ai/api-reference/)
-- [Specs](https://jan.ai/docs/)
+### Prerequisites
 
-#### Nitro
+- Node.js ≥ 20.0.0
+- Yarn ≥ 4.5.3
+- Make ≥ 3.81
+- Rust (for Tauri)
+- (macOS Apple Silicon only) MetalToolchain `xcodebuild -downloadComponent MetalToolchain`
 
-Nitro is a high-efficiency C++ inference engine for edge computing. It is lightweight and embeddable, and can be used on its own within your own projects.
+### Run with Make
 
-- [Nitro Website](https://nitro.jan.ai)
-- [Nitro GitHub](https://github.com/janhq/nitro)
-- [Documentation](https://nitro.jan.ai/docs)
-- [API Reference](https://nitro.jan.ai/api-reference)
+```bash
+git clone https://github.com/janhq/jan
+cd jan
+make dev
+```
+
+This handles everything: installs dependencies, builds core components, and launches the app.
+
+**Available make targets:**
+- `make dev` - Full development setup and launch
+- `make build` - Production build
+- `make test` - Run tests and linting
+- `make clean` - Delete everything and start fresh
+
+### Manual Commands
+
+```bash
+yarn install
+yarn build
+yarn dev
+```
+
+## System Requirements
+
+**Minimum specs for a decent experience:**
+
+- **macOS**: 13.6+ (8GB RAM for 3B models, 16GB for 7B, 32GB for 13B)
+- **Windows**: 10+ with GPU support for NVIDIA/AMD/Intel Arc
+- **Linux**: Most distributions work, GPU acceleration available
+
+For detailed compatibility, check our [installation guides](https://jan.ai/docs/desktop/mac).
 
 ## Troubleshooting
 
-As Jan is in development mode, you might get stuck on a broken build.
+If things go sideways:
 
-To reset your installation:
+1. Check our [troubleshooting docs](https://jan.ai/docs/desktop/troubleshooting)
+2. Copy your error logs and system specs
+3. Ask for help in our [Discord](https://discord.gg/FTk2MvZwJH) `#🆘|jan-help` channel
 
-1. Use the following commands to remove any dangling backend processes:
-
-   ```sh
-   ps aux | grep nitro
-   ```
-
-   Look for processes like "nitro" and "nitro_arm_64," and kill them one by one with:
-
-   ```sh
-   kill -9 <PID>
-   ```
-
-2. **Remove Jan from your Applications folder and Cache folder**
-
-   ```bash
-   make clean
-   ```
-
-   This will remove all build artifacts and cached files:
-
-   - Delete Jan extension from your `~/jan/extensions` folder
-   - Delete all `node_modules` in current folder
-   - Clear Application cache in `~/Library/Caches/jan`
-
-## Requirements for running Jan
-
-- MacOS: 13 or higher
-- Windows:
-  - Windows 10 or higher
-  - To enable GPU support:
-    - Nvidia GPU with CUDA Toolkit 11.7 or higher
-    - Nvidia driver 470.63.01 or higher
-- Linux:
-  - glibc 2.27 or higher (check with `ldd --version`)
-  - gcc 11, g++ 11, cpp 11 or higher, refer to this [link](https://jan.ai/guides/troubleshooting/gpu-not-used/#specific-requirements-for-linux) for more information
-  - To enable GPU support:
-    - Nvidia GPU with CUDA Toolkit 11.7 or higher
-    - Nvidia driver 470.63.01 or higher
 
 ## Contributing
 
-Contributions are welcome! Please read the [CONTRIBUTING.md](CONTRIBUTING.md) file
+Contributions welcome. See [CONTRIBUTING.md](CONTRIBUTING.md) for the full spiel.
 
-### Pre-requisites
+## Links
 
-- node >= 20.0.0
-- yarn >= 1.22.0
-- make >= 3.81
-
-### Instructions
-
-1. **Clone the repository and prepare:**
-
-   ```bash
-   git clone https://github.com/janhq/jan
-   cd jan
-   git checkout -b DESIRED_BRANCH
-   ```
-
-2. **Run development and use Jan Desktop**
-
-   ```bash
-   make dev
-   ```
-
-This will start the development server and open the desktop app.
-
-3. (Optional) **Run the API server without frontend**
-
-   ```bash
-   yarn dev:server
-   ```
-
-### For production build
-
-```bash
-# Do steps 1 and 2 in the previous section
-# Build the app
-make build
-```
-
-This will build the app MacOS m1/m2 for production (with code signing already done) and put the result in `dist` folder.
-
-### Docker mode
-
-- Supported OS: Linux, WSL2 Docker
-- Pre-requisites:
-
-  - Docker Engine and Docker Compose are required to run Jan in Docker mode. Follow the [instructions](https://docs.docker.com/engine/install/ubuntu/) below to get started with Docker Engine on Ubuntu.
-
-    ```bash
-    curl -fsSL https://get.docker.com -o get-docker.sh
-    sudo sh ./get-docker.sh --dry-run
-    ```
-
-  - If you intend to run Jan in GPU mode, you need to install `nvidia-driver` and `nvidia-docker2`. Follow the instruction [here](https://docs.nvidia.com/datacenter/cloud-native/container-toolkit/latest/install-guide.html) for installation.
-
-- Run Jan in Docker mode
-
-| Docker compose Profile | Description                                  |
-| ---------------------- | -------------------------------------------- |
-| `cpu-fs`               | Run Jan in CPU mode with default file system |
-| `cpu-s3fs`             | Run Jan in CPU mode with S3 file system      |
-| `gpu-fs`               | Run Jan in GPU mode with default file system |
-| `gpu-s3fs`             | Run Jan in GPU mode with S3 file system      |
-
-| Environment Variable    | Description                                                                                             |
-| ----------------------- | ------------------------------------------------------------------------------------------------------- |
-| `S3_BUCKET_NAME`        | S3 bucket name - leave blank for default file system                                                    |
-| `AWS_ACCESS_KEY_ID`     | AWS access key ID - leave blank for default file system                                                 |
-| `AWS_SECRET_ACCESS_KEY` | AWS secret access key - leave blank for default file system                                             |
-| `AWS_ENDPOINT`          | AWS endpoint URL - leave blank for default file system                                                  |
-| `AWS_REGION`            | AWS region - leave blank for default file system                                                        |
-| `API_BASE_URL`          | Jan Server URL, please modify it as your public ip address or domain name default http://localhost:1377 |
-
-- **Option 1**: Run Jan in CPU mode
-
-  ```bash
-  # cpu mode with default file system
-  docker compose --profile cpu-fs up -d
-
-  # cpu mode with S3 file system
-  docker compose --profile cpu-s3fs up -d
-  ```
-
-- **Option 2**: Run Jan in GPU mode
-
-  - **Step 1**: Check CUDA compatibility with your NVIDIA driver by running `nvidia-smi` and check the CUDA version in the output
-
-    ```bash
-    nvidia-smi
-
-    # Output
-    +---------------------------------------------------------------------------------------+
-    | NVIDIA-SMI 531.18                 Driver Version: 531.18       CUDA Version: 12.1     |
-    |-----------------------------------------+----------------------+----------------------+
-    | GPU  Name                      TCC/WDDM | Bus-Id        Disp.A | Volatile Uncorr. ECC |
-    | Fan  Temp  Perf            Pwr:Usage/Cap|         Memory-Usage | GPU-Util  Compute M. |
-    |                                         |                      |               MIG M. |
-    |=========================================+======================+======================|
-    |   0  NVIDIA GeForce RTX 4070 Ti    WDDM | 00000000:01:00.0  On |                  N/A |
-    |  0%   44C    P8               16W / 285W|   1481MiB / 12282MiB |      2%      Default |
-    |                                         |                      |                  N/A |
-    +-----------------------------------------+----------------------+----------------------+
-    |   1  NVIDIA GeForce GTX 1660 Ti    WDDM | 00000000:02:00.0 Off |                  N/A |
-    |  0%   49C    P8               14W / 120W|      0MiB /  6144MiB |      0%      Default |
-    |                                         |                      |                  N/A |
-    +-----------------------------------------+----------------------+----------------------+
-    |   2  NVIDIA GeForce GTX 1660 Ti    WDDM | 00000000:05:00.0 Off |                  N/A |
-    | 29%   38C    P8               11W / 120W|      0MiB /  6144MiB |      0%      Default |
-    |                                         |                      |                  N/A |
-    +-----------------------------------------+----------------------+----------------------+
-
-    +---------------------------------------------------------------------------------------+
-    | Processes:                                                                            |
-    |  GPU   GI   CI        PID   Type   Process name                            GPU Memory |
-    |        ID   ID                                                             Usage      |
-    |=======================================================================================|
-    ```
-
-  - **Step 2**: Visit [NVIDIA NGC Catalog ](https://catalog.ngc.nvidia.com/orgs/nvidia/containers/cuda/tags) and find the smallest minor version of image tag that matches your CUDA version (e.g., 12.1 -> 12.1.0)
-
-  - **Step 3**: Update the `Dockerfile.gpu` line number 5 with the latest minor version of the image tag from step 2 (e.g. change `FROM nvidia/cuda:12.2.0-runtime-ubuntu22.04 AS base` to `FROM nvidia/cuda:12.1.0-runtime-ubuntu22.04 AS base`)
-
-  - **Step 4**: Run command to start Jan in GPU mode
-
-    ```bash
-    # GPU mode with default file system
-    docker compose --profile gpu-fs up -d
-
-    # GPU mode with S3 file system
-    docker compose --profile gpu-s3fs up -d
-    ```
-
-This will start the web server and you can access Jan at `http://localhost:3000`.
-
-> Note: RAG feature is not supported in Docker mode with s3fs yet.
-
-## Acknowledgements
-
-Jan builds on top of other open-source projects:
-
-- [llama.cpp](https://github.com/ggerganov/llama.cpp)
-- [LangChain](https://github.com/langchain-ai)
-- [TensorRT](https://github.com/NVIDIA/TensorRT)
-- [TensorRT-LLM](https://github.com/NVIDIA/TensorRT-LLM)
+- [Documentation](https://jan.ai/docs) - The manual you should read
+- [API Reference](https://jan.ai/api-reference) - For the technically inclined
+- [Changelog](https://jan.ai/changelog) - What we broke and fixed
+- [Discord](https://discord.gg/FTk2MvZwJH) - Where the community lives
 
 ## Contact
 
-- Bugs & requests: file a GitHub ticket
-- For discussion: join our Discord [here](https://discord.gg/FTk2MvZwJH)
-- For business inquiries: email hello@jan.ai
-- For jobs: please email hr@jan.ai
+- **Bugs**: [GitHub Issues](https://github.com/janhq/jan/issues)
+- **Business**: hello@jan.ai
+- **Jobs**: hr@jan.ai
+- **General Discussion**: [Discord](https://discord.gg/FTk2MvZwJH)
 
 ## License
 
-Jan is free and open source, under the AGPLv3 license.
+Apache 2.0 - Because sharing is caring.
+
+## Acknowledgements
+
+Built on the shoulders of giants:
+
+- [Llama.cpp](https://github.com/ggerganov/llama.cpp)
+- [Tauri](https://tauri.app/)
+- [Scalar](https://github.com/scalar/scalar)

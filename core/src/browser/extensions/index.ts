@@ -10,26 +10,21 @@ export { ConversationalExtension } from './conversational'
 export { InferenceExtension } from './inference'
 
 /**
- * Monitoring extension for system monitoring.
- */
-export { MonitoringExtension } from './monitoring'
-
-/**
  * Assistant extension for managing assistants.
  */
 export { AssistantExtension } from './assistant'
 
 /**
- * Model extension for managing models.
+ * MCP extension for managing tools and server communication.
  */
-export { ModelExtension } from './model'
-
-/**
- * Hugging Face extension for converting HF models to GGUF.
- */
-export { HuggingFaceExtension } from './huggingface'
+export { MCPExtension } from './mcp'
 
 /**
  * Base AI Engines.
  */
 export * from './engines'
+
+export { RAGExtension, RAG_INTERNAL_SERVER } from './rag'
+export type { AttachmentInput, IngestAttachmentsResult } from './rag'
+export { VectorDBExtension } from './vector-db'
+export type { SearchMode, VectorDBStatus, VectorChunkInput, VectorSearchResult, AttachmentFileInfo, VectorDBFileInput, VectorDBIngestOptions } from './vector-db'

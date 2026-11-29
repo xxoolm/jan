@@ -1,28 +1,30 @@
 {
   "name": "@janhq/conversational-extension",
+  "productName": "Conversational",
   "version": "1.0.0",
-  "description": "This extension enables conversations and state persistence via your filesystem",
+  "description": "Enables conversations and state persistence via your file system.",
   "main": "dist/index.js",
   "author": "Jan <service@jan.ai>",
   "license": "MIT",
   "scripts": {
-    "build": "tsc -b . && webpack --config webpack.config.js",
-    "build:publish": "rimraf *.tgz --glob && yarn build && npm pack && cpx *.tgz ../../pre-install"
+    "build": "rolldown -c rolldown.config.mjs",
+    "build:publish": "rimraf *.tgz --glob || true && yarn build && npm pack && cpx *.tgz ../../pre-install",
+    "test": "vitest run"
   },
   "exports": {
     ".": "./dist/index.js",
     "./main": "./dist/module.js"
   },
   "devDependencies": {
-    "cpx": "^1.5.0",
-    "rimraf": "^3.0.2",
-    "webpack": "^5.88.2",
-    "webpack-cli": "^5.1.4",
-    "ts-loader": "^9.5.0"
+    "cpx": "1.5.0",
+    "jsdom": "^26.1.0",
+    "rimraf": "6.0.1",
+    "rolldown": "1.0.0-beta.1",
+    "typescript": "5.9.2",
+    "vitest": "3.2.4"
   },
   "dependencies": {
-    "@janhq/core": "file:../../core",
-    "path-browserify": "^1.0.1"
+    "@janhq/core": "workspace:*"
   },
   "engines": {
     "node": ">=18.0.0"
@@ -32,5 +34,9 @@
     "package.json",
     "README.md"
   ],
-  "bundleDependencies": []
+  "bundleDependencies": [],
+  "installConfig": {
+    "hoistingLimits": "workspaces"
+  },
+  "packageManager": "yarn@4.5.3"
 }
